@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://bxil02ws7fqwj"]
+
+[ext_resource type="Script" uid="uid://rtss0f7ngiql" path="res://scripts/green_slime.gd" id="1_0pvn7"]
+[ext_resource type="Texture2D" uid="uid://bujeoxfgp6bg" path="res://assets/sprites/slime_green.png" id="1_tuic5"]
+[ext_resource type="PackedScene" uid="uid://d0pumcegyxibt" path="res://scenes/killzone.tscn" id="2_0pvn7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4q1e0"]
+atlas = ExtResource("1_tuic5")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_boo2g"]
+atlas = ExtResource("1_tuic5")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kq38r"]
+atlas = ExtResource("1_tuic5")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_io87k"]
+atlas = ExtResource("1_tuic5")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4q1p6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4q1e0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_boo2g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kq38r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_io87k")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 12.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vl2pm"]
+radius = 7.0
+
+[node name="green slime" type="Node2D" unique_id=702418396]
+z_index = 1
+script = ExtResource("1_0pvn7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=317665655]
+position = Vector2(0, -12)
+sprite_frames = SubResource("SpriteFrames_4q1p6")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.87389
+
+[node name="RayCastLeft" type="RayCast2D" parent="." unique_id=228284171]
+position = Vector2(0, -6)
+target_position = Vector2(-8, 0)
+
+[node name="RayCastRight" type="RayCast2D" parent="." unique_id=1087229811]
+position = Vector2(0, -6)
+target_position = Vector2(8, 0)
+
+[node name="killzone" parent="." unique_id=1193409808 instance=ExtResource("2_0pvn7")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone" unique_id=879450933]
+position = Vector2(0, -7)
+shape = SubResource("CircleShape2D_vl2pm")
